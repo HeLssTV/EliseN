@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surprise pour Elise 💌</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <!-- STEP 1 -->
+  <div id="step1" class="step active">
+    <h1>Do you love me? 💖</h1>
+    <p class="lead">Arrête d'hésiter là orgh</p>
+    <div class="row">
+      <button id="btnYes" class="btn-main">Yes</button>
+      <button id="btnNo" class="btn-ghost">No</button>
+    </div>
+  </div>
+
+  <div id="noMsg" class="step">
+    <h1>Nan mais tu joues à quoi en fait ? </h1>
+    <p class="muted">Hey vzy tu casses la tête</p>
+    <div class="row"><button id="restartFromNo" class="btn-main">Recommencer</button></div>
+  </div>
+
+  <!-- STEP 2: MEMORY -->
+  <div id="memoryStep" class="step">
+    <h1>Trouve les paires 💞</h1>
+    <p class="muted">Clique 2 cartes à la fois. Les paires trouvées changent de couleur.</p>
+    <div id="memoGrid" class="grid"></div>
+    <p class="muted" id="memoStatus">Paires trouvées : 0 / 8</p>
+    <div class="row"><button id="memoRestart" class="btn-ghost">Recommencer</button></div>
+  </div>
+
+  <!-- STEP 3: QCM -->
+  <div id="qcmStep" class="step">
+    <h1>Vous avez réussi la première étape ✨</h1>
+    <p class="muted">Connaissez-vous bien Noam ?</p>
+    <div class="q-wrap">
+      <form id="quizForm">
+        <fieldset>
+          <legend>1) Quel est mon plat préféré ?</legend>
+          <label class="option"><input type="radio" name="q1" value="a"> a) les pizzas</label>
+          <label class="option"><input type="radio" name="q1" value="b"> b) les frites</label>
+          <label class="option"><input type="radio" name="q1" value="c"> c) les lasagnes</label>
+          <label class="option"><input type="radio" name="q1" value="d"> d) aucune de ses réponses</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2) Quel sport(s) ai-je fait durant toute ma vie ?</legend>
+          <label class="option"><input type="radio" name="q2" value="a"> a) le football</label>
+          <label class="option"><input type="radio" name="q2" value="b"> b) le basket et le judo</label>
+          <label class="option"><input type="radio" name="q2" value="c"> c) le volley</label>
+          <label class="option"><input type="radio" name="q2" value="d"> d) le caca</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3) Qu'est ce que j'aime le plus au monde ?</legend>
+          <label class="option"><input type="radio" name="q3" value="a"> a) les voitures</label>
+          <label class="option"><input type="radio" name="q3" value="b"> b) Elise Napolitano</label>
+          <label class="option"><input type="radio" name="q3" value="c"> c) Moi</label>
+        </fieldset>
+
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <div class="muted">Coche une seule réponse par question</div>
+          <div>
+            <button type="button" id="quizReset" class="btn-ghost">Réinitialiser</button>
+            <button type="button" id="quizCheck" class="btn-main">Vérifier</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STEP 4: MINI-GAME -->
+  <div id="finalGameStep" class="step">
+    <h1>Dernière étape : esquive les balles 🚀🖤</h1>
+    <p class="muted">Appuie sur Play puis utilise les boutons pour te déplacer.</p>
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button id="moveLeft" class="btn-ghost">⬅️ Gauche</button>
+      <button id="playGameBtn" class="btn-main">Play ▶️</button>
+      <button id="moveRight" class="btn-ghost">➡️ Droite</button>
+    </div>
+    <p class="muted">Temps restant : <span id="timeLeft">25</span> s</p>
+    <p id="gameResult" class="muted"></p>
+  </div>
+
+  <!-- STEP 5: SUCCESS & FINAL MESSAGE -->
+  <div id="successStep" class="step">
+    <h1>Bravo — vous avez réussi ! 🌟</h1>
+    <div class="row"><button id="readMsgBtn" class="btn-main">Lire le message</button></div>
+  </div>
+
+  <div id="finalMessage" class="step">
+    <div class="typing" id="typingArea"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
